@@ -25,12 +25,12 @@
 
 |提供页面|支持|
 |---|---|
-| [tv.cctv.com(央视网)](tv.cctv.com) | 获取电视直播、回看和电子节目单(不可用) |
-| [m.yangshipin.cn(央视频)](m.yangshipin.cn) |获取直播、回看和电子节目单 |
-| [www.hnntv.cn(海南网络广播电视台) ](www.hnntv.cn)|获取电视直播和电子节目单 |
-| [live.fjtv.net(福建网络广播电视台)](live.fjtv.net) |仅电视直播 |
-| [www.cbg.cn(视界网)](www.cbg.cn) |仅电视直播 |
-| [www.gzstv.com(贵州网络广播电视台)](www.gzstv.com) |仅电视直播 |
+| [tv.cctv.com（央视网）](https://tv.cctv.com) | 获取电视直播、回看和电子节目单(不可用) |
+| [m.yangshipin.cn(央视频)](https://m.yangshipin.cn) |获取直播、回看和电子节目单 |
+| [www.hnntv.cn(海南网络广播电视台) ](https://www.hnntv.cn)|获取电视直播和电子节目单 |
+| [live.fjtv.net(福建网络广播电视台)](https://live.fjtv.net) |仅电视直播 |
+| [www.cbg.cn(视界网)](https://www.cbg.cn) |仅电视直播 |
+| [www.gzstv.com(贵州网络广播电视台)](https://www.gzstv.com) |仅电视直播 |
 | [www.sxrtv.com(山西网络广播电视台)](http://www.sxrtv.com) |电视直播和电子节目单 |
 | [www.nmtv.cn(内蒙古广播电视台)](http://www.nmtv.cn) |仅电视直播 |
 | [www.jlntv.cn(吉林网络广播电视台)](http://www.jlntv.cn) |仅电视直播 |
@@ -38,9 +38,9 @@
 | [www.yntv.cn(云南广播电视台)](http://www.yntv.cn) |获取直播、回看和电子节目单 |
 | [www.sztv.com.cn(深圳广播电影电视集团)](http://www.sztv.com.cn) |仅电视直播 |
 | [www.hntv.tv(河南广播电视台)](http://www.hntv.tv) |仅电视直播 |
-| [live.kankanews.com(上海广播电视台)](live.kankanews.com) |获取直播、回看和电子节目单 |
-| [live.jstv.com(江苏广播电视台)](live.jstv.com) |获取直播、回看和电子节目单 |
-| [v.iqilu.com(山东广播电视台)](v.iqilu.com) |电视直播和电子节目单 |
+| [live.kankanews.com(上海广播电视台)](https://live.kankanews.com) |获取直播、回看和电子节目单 |
+| [live.jstv.com(江苏广播电视台)](https://live.jstv.com) |获取直播、回看和电子节目单 |
+| [v.iqilu.com(山东广播电视台)](https://v.iqilu.com) |电视直播和电子节目单 |
 | www.xjtvs.com.cn(新疆广播电视台) |电视直播和电子节目单 |
 
 ## 配置
