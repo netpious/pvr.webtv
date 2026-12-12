@@ -1,0 +1,15 @@
+build/
+build-android/
+dist/
+verify/
+*.zip
+*.dll
+*.so
+*.dylib
+*.pdb
+*.ilk
+*.exp
+*.lib
+.vs/
+.vscode/
+CMakeUserPresets.json

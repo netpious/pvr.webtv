@@ -1,0 +1,641 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="1">
+  <section id="addon" label="-1" help="-1">
+    <category id="subscriptions" label="32000" help="-1">
+      <group id="1" label="32000" help="-1">
+        <setting id="source.tv.cctv.com" type="boolean" label="32001" help="32002">
+          <level>0</level>
+          <default>false</default>
+          <dependencies>
+            <dependency type="enable" setting="logo.mode" operator="is">__locked__</dependency>
+          </dependencies>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.m.yangshipin.cn" type="boolean" label="32003" help="32004">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.www.hnntv.cn" type="boolean" label="32005" help="32006">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.live.fjtv.net" type="boolean" label="32007" help="32008">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.www.cbg.cn" type="boolean" label="32009" help="32010">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.www.gzstv.com" type="boolean" label="32011" help="32012">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.www.sxrtv.com" type="boolean" label="32013" help="32014">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.www.nmtv.cn" type="boolean" label="32015" help="32016">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.www.jlntv.cn" type="boolean" label="32017" help="32018">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.www.jxntv.cn" type="boolean" label="32019" help="32020">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.www.yntv.cn" type="boolean" label="32021" help="32022">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.www.sztv.com.cn" type="boolean" label="32023" help="32024">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.www.hntv.tv" type="boolean" label="32025" help="32026">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.live.kankanews.com" type="boolean" label="32027" help="32028">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.live.jstv.com" type="boolean" label="32029" help="32030">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.v.iqilu.com" type="boolean" label="32031" help="32032">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+
+        <setting id="source.www.xjtvs.com.cn" type="boolean" label="32033" help="32034">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+      </group>
+    </category>
+
+    <category id="config" label="32035" help="-1">
+      <group id="g.logo" label="32036" help="-1">
+        <setting id="logo.mode" type="string" label="32043" help="-1">
+          <level>0</level>
+          <default>builtin</default>
+          <constraints>
+            <options>
+              <option label="32038">builtin</option>
+              <option label="32037">default</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+      </group>
+
+      <group id="g.epg" label="32039" help="-1">
+        <setting id="epg.tv.cctv.com" type="string" label="32001" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.tv.cctv.com" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.tv.cctv.com" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.tv.cctv.com" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.tv.cctv.com" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.m.yangshipin.cn" type="string" label="32003" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.m.yangshipin.cn" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.m.yangshipin.cn" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.m.yangshipin.cn" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.m.yangshipin.cn" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.www.hnntv.cn" type="string" label="32005" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.hnntv.cn" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.www.hnntv.cn" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.hnntv.cn" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.www.hnntv.cn" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.live.fjtv.net" type="string" label="32007" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.live.fjtv.net" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.live.fjtv.net" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.live.fjtv.net" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.live.fjtv.net" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.www.cbg.cn" type="string" label="32009" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.cbg.cn" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.www.cbg.cn" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.cbg.cn" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.www.cbg.cn" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.www.gzstv.com" type="string" label="32011" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.gzstv.com" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.www.gzstv.com" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.gzstv.com" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.www.gzstv.com" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.www.sxrtv.com" type="string" label="32013" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.sxrtv.com" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.www.sxrtv.com" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.sxrtv.com" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.www.sxrtv.com" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.www.nmtv.cn" type="string" label="32015" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.nmtv.cn" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.www.nmtv.cn" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.nmtv.cn" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.www.nmtv.cn" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.www.jlntv.cn" type="string" label="32017" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.jlntv.cn" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.www.jlntv.cn" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.jlntv.cn" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.www.jlntv.cn" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.www.jxntv.cn" type="string" label="32019" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.jxntv.cn" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.www.jxntv.cn" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.jxntv.cn" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.www.jxntv.cn" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.www.yntv.cn" type="string" label="32021" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.yntv.cn" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.www.yntv.cn" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.yntv.cn" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.www.yntv.cn" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.www.sztv.com.cn" type="string" label="32023" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.sztv.com.cn" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.www.sztv.com.cn" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.sztv.com.cn" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.www.sztv.com.cn" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.www.hntv.tv" type="string" label="32025" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.hntv.tv" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.www.hntv.tv" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.hntv.tv" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.www.hntv.tv" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.live.kankanews.com" type="string" label="32027" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.live.kankanews.com" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.live.kankanews.com" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.live.kankanews.com" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.live.kankanews.com" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.live.jstv.com" type="string" label="32029" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.live.jstv.com" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.live.jstv.com" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.live.jstv.com" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.live.jstv.com" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.v.iqilu.com" type="string" label="32031" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.v.iqilu.com" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.v.iqilu.com" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.v.iqilu.com" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.v.iqilu.com" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+
+        <setting id="epg.www.xjtvs.com.cn" type="string" label="32033" help="-1">
+          <level>0</level>
+          <default>default</default>
+          <constraints>
+            <options>
+              <option label="32037">default</option>
+              <option label="32040">remote</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.xjtvs.com.cn" operator="is">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string"/>
+        </setting>
+
+        <setting id="epgurl.www.xjtvs.com.cn" type="string" label="32041" help="32042">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="enable" setting="source.www.xjtvs.com.cn" operator="is">true</dependency>
+            <dependency type="enable" setting="epg.www.xjtvs.com.cn" operator="is">remote</dependency>
+          </dependencies>
+          <control type="edit" format="string">
+            <heading>32041</heading>
+          </control>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>

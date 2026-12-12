@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="pvr.webtv" version="1.0.0" name="Web-tv PVR Client" provider-name="netpious">
+  <requires>
+    <!-- The binary API advertises a backwards-compatibility ABI; requesting an
+         older one makes the add-on load fail. 8.2.0 is the oldest supported. -->
+    <import addon="kodi.binary.instance.pvr" version="8.2.0"/>
+  </requires>
+
+  <!-- Kodi looks up the library attribute matching the current platform.
+       Windows desktop uses library_windows or library_windx. -->
+  <extension point="kodi.pvrclient"
+             library_windows="pvr.webtv.dll"
+             library_windx="pvr.webtv.dll"
+             library_windowsstore="pvr.webtv.dll"
+             library_linux="pvr.webtv.so"
+             library_osx="pvr.webtv.dylib"
+             library_android="pvr.webtv.so"/>
+
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Internet TV live streaming with TV programmes and catch-up</summary>
+    <summary lang="zh_CN">接入互联网的电视直播，观看电视节目和回看</summary>
+
+    <description lang="en_GB">An internet TV live streaming provider for watching TV programmes and catch-up.</description>
+    <description lang="zh_CN">接入互联网的电视直播提供商，观看电视节目和回看。</description>
+
+    <disclaimer lang="en_GB">Streams are provided by third parties and may be unavailable outside mainland China. This add-on is not affiliated with any broadcaster.</disclaimer>
+    <disclaimer lang="zh_CN">直播流由第三方 CDN 提供，境外或部分网络环境可能无法播放。本插件与任何广电机构无关。</disclaimer>
+
+    <platform>all</platform>
+    <license>MIT</license>
+  </extension>
+</addon>

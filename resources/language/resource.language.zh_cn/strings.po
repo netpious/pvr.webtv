@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: pvr.webtv\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "#32000"
+msgid "Subscriptions"
+msgstr "订阅"
+
+msgctxt "#32001"
+msgid "tv.cctv.com"
+msgstr "tv.cctv.com(央视网)"
+
+msgctxt "#32002"
+msgid "Live TV, catch-up and the electronic programme guide from tv.cctv.com"
+msgstr "从央视网获取电视直播、回看和电子节目单"
+
+msgctxt "#32003"
+msgid "m.yangshipin.cn"
+msgstr "m.yangshipin.cn(央视频)"
+
+msgctxt "#32004"
+msgid "Live TV and the electronic programme guide from m.yangshipin.cn"
+msgstr "从央视频获取电视直播和电子节目单"
+
+msgctxt "#32005"
+msgid "www.hnntv.cn"
+msgstr "www.hnntv.cn(海南网络广播电视台)"
+
+msgctxt "#32006"
+msgid "Live TV, catch-up and the electronic programme guide from www.hnntv.cn"
+msgstr "从海南网络广播电视台获取电视直播、回看和电子节目单"
+
+msgctxt "#32007"
+msgid "live.fjtv.net"
+msgstr "live.fjtv.net(福建网络广播电视台)"
+
+msgctxt "#32008"
+msgid "Live TV from live.fjtv.net"
+msgstr "从福建网络广播电视台获取电视直播"
+
+msgctxt "#32009"
+msgid "www.cbg.cn"
+msgstr "www.cbg.cn(视界网)"
+
+msgctxt "#32010"
+msgid "Live TV from www.cbg.cn"
+msgstr "从视界网获取电视直播"
+
+msgctxt "#32011"
+msgid "www.gzstv.com"
+msgstr "www.gzstv.com(贵州网络广播电视台)"
+
+msgctxt "#32012"
+msgid "Live TV from www.gzstv.com"
+msgstr "从贵州网络广播电视台获取电视直播"
+
+msgctxt "#32013"
+msgid "www.sxrtv.com"
+msgstr "www.sxrtv.com(山西网络广播电视台)"
+
+msgctxt "#32014"
+msgid "Live TV and the electronic programme guide from www.sxrtv.com"
+msgstr "从山西网络广播电视台获取电视直播和电子节目单"
+
+msgctxt "#32015"
+msgid "www.nmtv.cn"
+msgstr "www.nmtv.cn(内蒙古广播电视台)"
+
+msgctxt "#32016"
+msgid "Live TV from www.nmtv.cn"
+msgstr "从内蒙古广播电视台获取电视直播"
+
+msgctxt "#32017"
+msgid "www.jlntv.cn"
+msgstr "www.jlntv.cn(吉林网络广播电视台)"
+
+msgctxt "#32018"
+msgid "Live TV from www.jlntv.cn"
+msgstr "从吉林网络广播电视台获取电视直播"
+
+msgctxt "#32019"
+msgid "www.jxntv.cn"
+msgstr "www.jxntv.cn(江西网络广播电视台)"
+
+msgctxt "#32020"
+msgid "Live TV from www.jxntv.cn"
+msgstr "从江西网络广播电视台获取电视直播"
+
+msgctxt "#32021"
+msgid "www.yntv.cn"
+msgstr "www.yntv.cn(云南广播电视台)"
+
+msgctxt "#32022"
+msgid "Live TV, catch-up and the electronic programme guide from www.yntv.cn"
+msgstr "从云南广播电视台获取电视直播、回看和电子节目单"
+
+msgctxt "#32023"
+msgid "www.sztv.com.cn"
+msgstr "www.sztv.com.cn(深圳广播电影电视集团)"
+
+msgctxt "#32024"
+msgid "Live TV from www.sztv.com.cn"
+msgstr "从深圳广播电影电视集团获取电视直播"
+
+msgctxt "#32025"
+msgid "www.hntv.tv"
+msgstr "www.hntv.tv(河南广播电视台)"
+
+msgctxt "#32026"
+msgid "Live TV from www.hntv.tv"
+msgstr "从河南广播电视台获取电视直播"
+
+msgctxt "#32027"
+msgid "live.kankanews.com"
+msgstr "live.kankanews.com(上海广播电视台)"
+
+msgctxt "#32028"
+msgid "Live TV, catch-up and the electronic programme guide from live.kankanews.com"
+msgstr "从上海广播电视台获取电视直播、回看和电子节目单"
+
+msgctxt "#32029"
+msgid "live.jstv.com"
+msgstr "live.jstv.com(江苏广播电视台)"
+
+msgctxt "#32030"
+msgid "Live TV, catch-up and the electronic programme guide from live.jstv.com"
+msgstr "从江苏广播电视台获取电视直播、回看和电子节目单"
+
+msgctxt "#32031"
+msgid "v.iqilu.com"
+msgstr "v.iqilu.com(山东广播电视台)"
+
+msgctxt "#32032"
+msgid "Live TV and the electronic programme guide from v.iqilu.com; Shandong TV supports catch-up"
+msgstr "从山东广播电视台获取电视直播和电子节目单，山东卫视支持回看"
+
+msgctxt "#32033"
+msgid "www.xjtvs.com.cn"
+msgstr "www.xjtvs.com.cn(新疆广播电视台)"
+
+msgctxt "#32034"
+msgid "Live TV and the electronic programme guide from www.xjtvs.com.cn"
+msgstr "从新疆广播电视台获取电视直播和电子节目单"
+
+msgctxt "#32035"
+msgid "Configuration"
+msgstr "配置"
+
+msgctxt "#32036"
+msgid "Channel logo"
+msgstr "台标"
+
+msgctxt "#32037"
+msgid "Default"
+msgstr "默认"
+
+msgctxt "#32038"
+msgid "Built-in"
+msgstr "内置"
+
+msgctxt "#32039"
+msgid "Electronic programme guide"
+msgstr "电子节目单"
+
+msgctxt "#32040"
+msgid "Remote address"
+msgstr "远程地址"
+
+msgctxt "#32041"
+msgid "EPG URL"
+msgstr "电子节目单地址"
+
+msgctxt "#32042"
+msgid "Remote guides use XMLTV; leave empty to use the default guide."
+msgstr "远程电子节目单使用 XMLTV 格式；留空则使用默认电子节目单。"
+
+msgctxt "#32043"
+msgid "Logo source"
+msgstr "台标来源"

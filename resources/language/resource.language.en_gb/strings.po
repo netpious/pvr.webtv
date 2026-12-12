@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: pvr.webtv\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#32000"
+msgid "Subscriptions"
+msgstr "Subscriptions"
+
+msgctxt "#32001"
+msgid "tv.cctv.com"
+msgstr "tv.cctv.com (CCTV.com)"
+
+msgctxt "#32002"
+msgid "Live TV, catch-up and the electronic programme guide from tv.cctv.com"
+msgstr "Live TV, catch-up and the electronic programme guide from tv.cctv.com"
+
+msgctxt "#32003"
+msgid "m.yangshipin.cn"
+msgstr "m.yangshipin.cn (Yangshipin)"
+
+msgctxt "#32004"
+msgid "Live TV and the electronic programme guide from m.yangshipin.cn"
+msgstr "Live TV and the electronic programme guide from m.yangshipin.cn"
+
+msgctxt "#32005"
+msgid "www.hnntv.cn"
+msgstr "www.hnntv.cn (Hainan Network TV)"
+
+msgctxt "#32006"
+msgid "Live TV, catch-up and the electronic programme guide from www.hnntv.cn"
+msgstr "Live TV, catch-up and the electronic programme guide from Hainan Network TV"
+
+msgctxt "#32007"
+msgid "live.fjtv.net"
+msgstr "live.fjtv.net (Fujian Network TV)"
+
+msgctxt "#32008"
+msgid "Live TV from live.fjtv.net"
+msgstr "Live TV from Fujian Network TV"
+
+msgctxt "#32009"
+msgid "www.cbg.cn"
+msgstr "www.cbg.cn (Shijie Net)"
+
+msgctxt "#32010"
+msgid "Live TV from www.cbg.cn"
+msgstr "Live TV from Shijie Net"
+
+msgctxt "#32011"
+msgid "www.gzstv.com"
+msgstr "www.gzstv.com (Guizhou Network TV)"
+
+msgctxt "#32012"
+msgid "Live TV from www.gzstv.com"
+msgstr "Live TV from Guizhou Network TV"
+
+msgctxt "#32013"
+msgid "www.sxrtv.com"
+msgstr "www.sxrtv.com (Shanxi Network TV)"
+
+msgctxt "#32014"
+msgid "Live TV and the electronic programme guide from www.sxrtv.com"
+msgstr "Live TV and the electronic programme guide from Shanxi Network TV"
+
+msgctxt "#32015"
+msgid "www.nmtv.cn"
+msgstr "www.nmtv.cn (Inner Mongolia Radio and TV)"
+
+msgctxt "#32016"
+msgid "Live TV from www.nmtv.cn"
+msgstr "Live TV from Inner Mongolia Radio and TV"
+
+msgctxt "#32017"
+msgid "www.jlntv.cn"
+msgstr "www.jlntv.cn (Jilin Network TV)"
+
+msgctxt "#32018"
+msgid "Live TV from www.jlntv.cn"
+msgstr "Live TV from Jilin Network TV"
+
+msgctxt "#32019"
+msgid "www.jxntv.cn"
+msgstr "www.jxntv.cn (Jiangxi Network TV)"
+
+msgctxt "#32020"
+msgid "Live TV from www.jxntv.cn"
+msgstr "Live TV from Jiangxi Network TV"
+
+msgctxt "#32021"
+msgid "www.yntv.cn"
+msgstr "www.yntv.cn (Yunnan Radio and TV)"
+
+msgctxt "#32022"
+msgid "Live TV, catch-up and the electronic programme guide from www.yntv.cn"
+msgstr "Live TV, catch-up and the electronic programme guide from Yunnan Radio and TV"
+
+msgctxt "#32023"
+msgid "www.sztv.com.cn"
+msgstr "www.sztv.com.cn (Shenzhen Media Group)"
+
+msgctxt "#32024"
+msgid "Live TV from www.sztv.com.cn"
+msgstr "Live TV from Shenzhen Media Group"
+
+msgctxt "#32025"
+msgid "www.hntv.tv"
+msgstr "www.hntv.tv (Henan Radio and TV)"
+
+msgctxt "#32026"
+msgid "Live TV from www.hntv.tv"
+msgstr "Live TV from Henan Radio and TV"
+
+msgctxt "#32027"
+msgid "live.kankanews.com"
+msgstr "live.kankanews.com (Shanghai Media Group)"
+
+msgctxt "#32028"
+msgid "Live TV, catch-up and the electronic programme guide from live.kankanews.com"
+msgstr "Live TV, catch-up and the electronic programme guide from Shanghai Media Group"
+
+msgctxt "#32029"
+msgid "live.jstv.com"
+msgstr "live.jstv.com (Jiangsu Broadcasting Corporation)"
+
+msgctxt "#32030"
+msgid "Live TV, catch-up and the electronic programme guide from live.jstv.com"
+msgstr "Live TV, catch-up and the electronic programme guide from Jiangsu Broadcasting Corporation"
+
+msgctxt "#32031"
+msgid "v.iqilu.com"
+msgstr "v.iqilu.com (Shandong Radio and TV)"
+
+msgctxt "#32032"
+msgid "Live TV and the electronic programme guide from v.iqilu.com; Shandong TV supports catch-up"
+msgstr "Live TV and the electronic programme guide from Shandong Radio and TV; Shandong TV supports catch-up"
+
+msgctxt "#32033"
+msgid "www.xjtvs.com.cn"
+msgstr "www.xjtvs.com.cn (Xinjiang Radio and TV)"
+
+msgctxt "#32034"
+msgid "Live TV and the electronic programme guide from www.xjtvs.com.cn"
+msgstr "Live TV and the electronic programme guide from Xinjiang Radio and TV"
+
+msgctxt "#32035"
+msgid "Configuration"
+msgstr "Configuration"
+
+msgctxt "#32036"
+msgid "Channel logo"
+msgstr "Channel logo"
+
+msgctxt "#32037"
+msgid "Default"
+msgstr "Default"
+
+msgctxt "#32038"
+msgid "Built-in"
+msgstr "Built-in"
+
+msgctxt "#32039"
+msgid "Electronic programme guide"
+msgstr "Electronic programme guide"
+
+msgctxt "#32040"
+msgid "Remote address"
+msgstr "Remote address"
+
+msgctxt "#32041"
+msgid "EPG URL"
+msgstr "EPG URL"
+
+msgctxt "#32042"
+msgid "Remote guides use XMLTV; leave empty to use the default guide."
+msgstr "Remote guides use XMLTV; leave empty to use the default guide."
+
+msgctxt "#32043"
+msgid "Logo source"
+msgstr "Logo source"
