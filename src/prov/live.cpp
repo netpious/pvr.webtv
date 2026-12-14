@@ -917,191 +917,644 @@ struct XinjiangDayKey
   int randomNumber = 0;
 };
 
-std::vector<std::string> ParseJsStringArray(const std::string& js, std::size_t openBracket)
+bool IsJsIdentifierChar(char value)
 {
-  std::vector<std::string> out;
-  std::size_t i = openBracket;
-  if (i >= js.size() || js[i] != '[')
-    return out;
-  ++i;
-  while (i < js.size())
-  {
-    while (i < js.size() && (js[i] == ',' || js[i] == ' ' || js[i] == '\t' || js[i] == '\r' ||
-                             js[i] == '\n'))
-      ++i;
-    if (i >= js.size() || js[i] == ']')
-      break;
-    if (js[i] != '"')
-      break;
-    ++i;
-    std::string value;
-    while (i < js.size() && js[i] != '"')
-    {
-      if (js[i] == '\\' && i + 1 < js.size())
-      {
-        ++i;
-        value.push_back(js[i]);
-      }
-      else
-      {
-        value.push_back(js[i]);
-      }
-      ++i;
-    }
-    if (i < js.size())
-      ++i;
-    out.push_back(std::move(value));
-  }
-  return out;
+  return (value >= 'a' && value <= 'z') || (value >= 'A' && value <= 'Z') ||
+         (value >= '0' && value <= '9') || value == '_' || value == '$';
 }
 
-bool ParseXinjiangBundle(const std::string& js, const std::string& today, XinjiangDayKey& out)
+void SkipJsString(const std::string& js, std::size_t& pos)
 {
-  const std::size_t functionPos = js.find("function $i(){");
+  const char quote = js[pos++];
+  while (pos < js.size())
+  {
+    if (js[pos] == '\\')
+    {
+      pos += 2;
+      continue;
+    }
+    if (quote == '`' && js[pos] == '$' && pos + 1 < js.size() && js[pos + 1] == '{')
+    {
+      pos += 2;
+      int depth = 1;
+      while (pos < js.size() && depth > 0)
+      {
+        const char c = js[pos];
+        if (c == '"' || c == '\'' || c == '`')
+        {
+          SkipJsString(js, pos);
+          continue;
+        }
+        if (c == '{')
+          ++depth;
+        else if (c == '}')
+          --depth;
+        ++pos;
+      }
+      continue;
+    }
+    if (js[pos] == quote)
+    {
+      ++pos;
+      return;
+    }
+    ++pos;
+  }
+}
+
+// Splits a JavaScript array literal into its top-level elements. The string
+// table contains backtick literals with ${...} expressions, so a naive
+// quote-only scanner stops in the middle of the array.
+bool SplitJsArray(const std::string& js,
+                  std::size_t open,
+                  std::vector<std::string>& items,
+                  std::size_t& close)
+{
+  items.clear();
+  if (open >= js.size() || js[open] != '[')
+    return false;
+
+  std::size_t i = open + 1;
+  std::size_t itemStart = i;
+  int depth = 0;
+  while (i < js.size())
+  {
+    const char c = js[i];
+    if (c == '"' || c == '\'' || c == '`')
+    {
+      SkipJsString(js, i);
+      continue;
+    }
+    if (c == '[' || c == '{' || c == '(')
+    {
+      ++depth;
+      ++i;
+      continue;
+    }
+    if (c == ']')
+    {
+      if (depth == 0)
+      {
+        items.push_back(Trim(js.substr(itemStart, i - itemStart)));
+        close = i;
+        return true;
+      }
+      --depth;
+      ++i;
+      continue;
+    }
+    if (c == '}' || c == ')')
+    {
+      if (depth > 0)
+        --depth;
+      ++i;
+      continue;
+    }
+    if (c == ',' && depth == 0)
+    {
+      items.push_back(Trim(js.substr(itemStart, i - itemStart)));
+      itemStart = i + 1;
+      ++i;
+      continue;
+    }
+    ++i;
+  }
+  return false;
+}
+
+bool DecodeJsStringLiteral(const std::string& raw, std::string& out)
+{
+  out.clear();
+  if (raw.size() < 2)
+    return false;
+  const char quote = raw.front();
+  if ((quote != '"' && quote != '\'' && quote != '`') || raw.back() != quote)
+    return false;
+
+  for (std::size_t i = 1; i + 1 < raw.size(); ++i)
+  {
+    const char c = raw[i];
+    if (c == '\\' && i + 2 < raw.size())
+    {
+      const char escaped = raw[++i];
+      switch (escaped)
+      {
+        case 'n':
+          out.push_back('\n');
+          break;
+        case 'r':
+          out.push_back('\r');
+          break;
+        case 't':
+          out.push_back('\t');
+          break;
+        case 'b':
+          out.push_back('\b');
+          break;
+        case 'f':
+          out.push_back('\f');
+          break;
+        default:
+          out.push_back(escaped);
+          break;
+      }
+      continue;
+    }
+    if (quote == '`' && c == '$' && i + 2 < raw.size() && raw[i + 1] == '{')
+      return false;
+    out.push_back(c);
+  }
+  return true;
+}
+
+struct XinjiangJsTable
+{
+  std::vector<std::string> values;
+  std::size_t end = 0;
+  int base = 0;
+};
+
+struct XinjiangJsAssignment
+{
+  std::string left;
+  std::string right;
+};
+
+struct XinjiangJsObject
+{
+  std::string id;
+  std::vector<XinjiangJsAssignment> assignments;
+};
+
+// The site rotates the decoder name and its base offset on every build:
+//   function jh(t,e){return t=t-486,$i()[t]}
+//   const S=jh;
+// The table accessor ($i) and any aliases are recovered from those snippets.
+bool FindXinjiangDecoder(const std::string& js,
+                         std::string& tableFunction,
+                         int& base,
+                         std::vector<std::string>& aliases)
+{
+  std::size_t pos = 0;
+  while ((pos = js.find("function ", pos)) != std::string::npos)
+  {
+    std::size_t i = pos + 9;
+    const std::size_t nameStart = i;
+    while (i < js.size() && IsJsIdentifierChar(js[i]))
+      ++i;
+    if (i == nameStart)
+    {
+      ++pos;
+      continue;
+    }
+    const std::string name = js.substr(nameStart, i - nameStart);
+    const std::size_t bodyStart = js.find('{', i);
+    if (bodyStart == std::string::npos)
+      break;
+    const std::size_t bodyEnd = std::min(js.size(), bodyStart + 256);
+    const std::string body = js.substr(bodyStart, bodyEnd - bodyStart);
+    const std::size_t subtract = body.find("t=t-");
+    const std::size_t call = body.find("()[t]");
+    if (subtract == std::string::npos || call == std::string::npos || call < subtract)
+    {
+      ++pos;
+      continue;
+    }
+    const int value = std::atoi(body.c_str() + subtract + 4);
+    if (value <= 0)
+    {
+      ++pos;
+      continue;
+    }
+    std::size_t functionEnd = call;
+    std::size_t functionStart = functionEnd;
+    while (functionStart > 0 && IsJsIdentifierChar(body[functionStart - 1]))
+      --functionStart;
+    if (functionStart == functionEnd)
+    {
+      ++pos;
+      continue;
+    }
+
+    tableFunction = body.substr(functionStart, functionEnd - functionStart);
+    base = value;
+    aliases.clear();
+    aliases.push_back(name);
+
+    std::size_t search = 0;
+    while ((search = js.find("const ", search)) != std::string::npos)
+    {
+      std::size_t p = search + 6;
+      while (p < js.size() && (js[p] == ' ' || js[p] == '\t' || js[p] == '\r' || js[p] == '\n'))
+        ++p;
+      const std::size_t idStart = p;
+      while (p < js.size() && IsJsIdentifierChar(js[p]))
+        ++p;
+      if (p == idStart)
+      {
+        ++search;
+        continue;
+      }
+      const std::string id = js.substr(idStart, p - idStart);
+      while (p < js.size() && (js[p] == ' ' || js[p] == '\t'))
+        ++p;
+      if (p >= js.size() || js[p] != '=')
+      {
+        search = p;
+        continue;
+      }
+      ++p;
+      while (p < js.size() && (js[p] == ' ' || js[p] == '\t'))
+        ++p;
+      if (js.compare(p, name.size(), name) == 0 &&
+          (p + name.size() >= js.size() || !IsJsIdentifierChar(js[p + name.size()])))
+      {
+        if (std::find(aliases.begin(), aliases.end(), id) == aliases.end())
+          aliases.push_back(id);
+      }
+      search = p;
+    }
+    return true;
+  }
+  return false;
+}
+
+bool ParseXinjiangTable(const std::string& js,
+                        const std::string& tableFunction,
+                        XinjiangJsTable& table)
+{
+  const std::string marker = "function " + tableFunction + "(";
+  const std::size_t functionPos = js.find(marker);
   if (functionPos == std::string::npos)
     return false;
-  const std::size_t arrayPos = js.find("const t=[", functionPos);
+
+  std::size_t arrayPos = js.find("const t=[", functionPos);
+  if (arrayPos == std::string::npos)
+    arrayPos = js.find("t=[", functionPos);
   if (arrayPos == std::string::npos)
     return false;
+
   const std::size_t open = js.find('[', arrayPos);
   if (open == std::string::npos)
     return false;
 
-  const std::vector<std::string> table = ParseJsStringArray(js, open);
-  const std::size_t tableSize = table.size();
-  if (tableSize < 84)
+  std::vector<std::string> rawItems;
+  std::size_t close = 0;
+  if (!SplitJsArray(js, open, rawItems, close) || rawItems.size() < 16)
     return false;
 
-  int offset = -1;
-  for (std::size_t candidate = 0; candidate < tableSize; ++candidate)
+  table.values.reserve(rawItems.size());
+  for (const std::string& item : rawItems)
   {
-    if (table[candidate % tableSize] == "random_number" &&
-        table[(62 + candidate) % tableSize] == "date" &&
-        table[(83 + candidate) % tableSize] == "random_string")
+    std::string value;
+    if (!DecodeJsStringLiteral(item, value))
+      value.clear();
+    table.values.push_back(std::move(value));
+  }
+  table.end = close;
+  return true;
+}
+
+void CollectXinjiangObjects(const std::string& js,
+                            std::size_t from,
+                            std::vector<XinjiangJsObject>& objects)
+{
+  std::size_t pos = from;
+  while ((pos = js.find("const ", pos)) != std::string::npos)
+  {
+    std::size_t i = pos + 6;
+    while (i < js.size() && (js[i] == ' ' || js[i] == '\t' || js[i] == '\r' || js[i] == '\n'))
+      ++i;
+    const std::size_t idStart = i;
+    while (i < js.size() && IsJsIdentifierChar(js[i]))
+      ++i;
+    if (i == idStart)
     {
-      offset = static_cast<int>(candidate);
-      break;
+      ++pos;
+      continue;
     }
-  }
-  if (offset < 0)
-    return false;
+    const std::string id = js.substr(idStart, i - idStart);
 
-  auto resolveTable = [&](int index) -> std::string {
-    const int position = index - 382 + offset;
-    if (position < 0)
-      return {};
-    return table[static_cast<std::size_t>(position) % tableSize];
-  };
+    std::size_t p = i;
+    while (p < js.size() && (js[p] == ' ' || js[p] == '\t'))
+      ++p;
+    if (p >= js.size() || js[p] != '=')
+    {
+      pos = i;
+      continue;
+    }
+    ++p;
+    while (p < js.size() && (js[p] == ' ' || js[p] == '\t'))
+      ++p;
+    if (js.compare(p, 2, "{}") != 0)
+    {
+      pos = p;
+      continue;
+    }
+    p += 2;
+    while (p < js.size() && (js[p] == ' ' || js[p] == '\t'))
+      ++p;
+    if (p >= js.size() || js[p] != ';')
+    {
+      pos = p;
+      continue;
+    }
+    ++p;
 
-  const std::size_t qxPos = js.find("const Qx=[", functionPos);
-  if (qxPos == std::string::npos)
-    return false;
-  std::size_t cursor = js.find('[', qxPos);
-  if (cursor == std::string::npos)
-    return false;
-  ++cursor;
+    // Usually the assignments follow immediately. Some builds interleave the
+    // decoder function between `const ks={};` and `ks.date=...`, so allow a
+    // short gap and require a statement boundary before the identifier.
+    std::size_t bodyStart = p;
+    const std::size_t searchLimit = std::min(js.size(), p + 2048);
+    bool found = false;
+    while (bodyStart < searchLimit)
+    {
+      const std::size_t match = js.find(id, bodyStart);
+      if (match == std::string::npos || match >= searchLimit)
+        break;
+      const std::size_t after = match + id.size();
+      const bool boundary = match == p || js[match - 1] == ';' || js[match - 1] == '}' ||
+                            js[match - 1] == '\n' || js[match - 1] == '\r';
+      if (boundary && after < js.size() && (js[after] == '.' || js[after] == '['))
+      {
+        bodyStart = match;
+        found = true;
+        break;
+      }
+      bodyStart = match + id.size();
+    }
+    if (!found)
+    {
+      pos = p;
+      continue;
+    }
 
-  std::vector<std::string> identifiers;
-  while (cursor < js.size() && js[cursor] != ']')
-  {
-    while (cursor < js.size() && (js[cursor] == ',' || js[cursor] == ' ' || js[cursor] == '\t' ||
-                                  js[cursor] == '\r' || js[cursor] == '\n'))
-      ++cursor;
-    if (cursor >= js.size() || js[cursor] == ']')
+    std::size_t end = bodyStart;
+    int depth = 0;
+    while (end < js.size())
+    {
+      const char c = js[end];
+      if (c == '"' || c == '\'' || c == '`')
+      {
+        SkipJsString(js, end);
+        continue;
+      }
+      if (c == '(' || c == '[' || c == '{')
+      {
+        ++depth;
+        ++end;
+        continue;
+      }
+      if (c == ')' || c == ']' || c == '}')
+      {
+        if (depth > 0)
+          --depth;
+        ++end;
+        continue;
+      }
+      if (c == ';' && depth == 0)
+        break;
+      ++end;
+    }
+    if (end >= js.size())
       break;
-    const std::size_t start = cursor;
-    while (cursor < js.size() &&
-           ((js[cursor] >= 'a' && js[cursor] <= 'z') || (js[cursor] >= 'A' && js[cursor] <= 'Z') ||
-            (js[cursor] >= '0' && js[cursor] <= '9') || js[cursor] == '_' || js[cursor] == '$'))
-      ++cursor;
-    if (cursor > start)
-      identifiers.push_back(js.substr(start, cursor - start));
-    else
-      ++cursor;
-  }
 
-  for (const std::string& identifier : identifiers)
-  {
-    const std::string marker = "const " + identifier + "={}";
-    const std::size_t declaration = js.find(marker, functionPos);
-    if (declaration == std::string::npos)
-      continue;
-    std::size_t statement = declaration + marker.size();
-    if (statement >= js.size() || js[statement] != ';')
-      continue;
-    ++statement;
-    if (js.compare(statement, identifier.size(), identifier) != 0)
-      continue;
-    const std::size_t statementEnd = js.find(';', statement);
-    if (statementEnd == std::string::npos)
-      continue;
+    const std::string body = js.substr(bodyStart, end - bodyStart);
+    XinjiangJsObject object;
+    object.id = id;
 
-    const std::string assignments = js.substr(statement, statementEnd - statement);
-    std::map<std::string, std::string> values;
     std::size_t partStart = 0;
-    while (partStart <= assignments.size())
+    int partDepth = 0;
+    for (std::size_t k = 0; k <= body.size(); ++k)
     {
-      std::size_t partEnd = assignments.find(',', partStart);
-      if (partEnd == std::string::npos)
-        partEnd = assignments.size();
-      const std::string part = assignments.substr(partStart, partEnd - partStart);
-      partStart = partEnd + 1;
-
-      const std::size_t equals = part.find('=');
-      if (equals == std::string::npos)
+      const bool atEnd = k == body.size();
+      const char c = atEnd ? ',' : body[k];
+      if (!atEnd && (c == '"' || c == '\'' || c == '`'))
+      {
+        std::size_t skip = k;
+        SkipJsString(body, skip);
+        k = skip - 1;
         continue;
-      const std::string left = part.substr(0, equals);
-      const std::string right = part.substr(equals + 1);
-
-      std::string key;
-      const std::size_t bracket = left.find('[');
-      if (bracket != std::string::npos)
-      {
-        const std::size_t tPos = left.find("T(", bracket);
-        if (tPos == std::string::npos)
-          continue;
-        key = resolveTable(std::atoi(left.c_str() + tPos + 2));
       }
-      else
+      if (!atEnd && (c == '(' || c == '[' || c == '{'))
       {
-        const std::size_t dot = left.rfind('.');
-        if (dot == std::string::npos)
-          continue;
-        key = left.substr(dot + 1);
-      }
-      if (key.empty())
+        ++partDepth;
         continue;
-
-      std::string value;
-      if (!right.empty() && right[0] == '"')
-      {
-        value = right.size() >= 2 ? right.substr(1, right.size() - 2) : std::string();
       }
-      else if (right.rfind("T(", 0) == 0)
+      if (!atEnd && (c == ')' || c == ']' || c == '}'))
       {
-        value = resolveTable(std::atoi(right.c_str() + 2));
+        if (partDepth > 0)
+          --partDepth;
+        continue;
       }
-      else
+      if (c == ',' && partDepth == 0)
       {
-        value = right;
+        const std::string part = Trim(body.substr(partStart, k - partStart));
+        const std::size_t equals = part.find('=');
+        if (equals != std::string::npos)
+        {
+          XinjiangJsAssignment assignment;
+          assignment.left = Trim(part.substr(0, equals));
+          assignment.right = Trim(part.substr(equals + 1));
+          if (!assignment.left.empty() && !assignment.right.empty())
+            object.assignments.push_back(std::move(assignment));
+        }
+        partStart = k + 1;
       }
-      values[key] = value;
     }
 
-    const auto dateIt = values.find("date");
-    const auto stringIt = values.find("random_string");
-    const auto numberIt = values.find("random_number");
-    if (dateIt == values.end() || stringIt == values.end() || numberIt == values.end())
+    if (!object.assignments.empty())
+      objects.push_back(std::move(object));
+    pos = end + 1;
+  }
+}
+
+std::size_t WrapTableIndex(long long index, std::size_t size)
+{
+  long long result = index % static_cast<long long>(size);
+  if (result < 0)
+    result += static_cast<long long>(size);
+  return static_cast<std::size_t>(result);
+}
+
+bool IsDigits(const std::string& text)
+{
+  if (text.empty())
+    return false;
+  for (const char c : text)
+  {
+    if (c < '0' || c > '9')
+      return false;
+  }
+  return true;
+}
+
+bool EvalXinjiangTableCall(const std::string& expression,
+                           const XinjiangJsTable& table,
+                           const std::vector<std::string>& aliases,
+                           int offset,
+                           std::string& value)
+{
+  const std::string text = Trim(expression);
+  for (const std::string& alias : aliases)
+  {
+    if (text.size() <= alias.size() + 2 || text.compare(0, alias.size(), alias) != 0)
       continue;
-    if (dateIt->second != today)
+    if (text[alias.size()] != '(' || text.back() != ')')
+      continue;
+    const std::string number =
+        Trim(text.substr(alias.size() + 1, text.size() - alias.size() - 2));
+    if (!IsDigits(number))
+      continue;
+    const long long index = std::strtoll(number.c_str(), nullptr, 10) - table.base + offset;
+    value = table.values[WrapTableIndex(index, table.values.size())];
+    return true;
+  }
+  return false;
+}
+
+bool EvalXinjiangValue(const std::string& expression,
+                       const XinjiangJsTable& table,
+                       const std::vector<std::string>& aliases,
+                       int offset,
+                       std::string& value)
+{
+  const std::string text = Trim(expression);
+  if (text.empty())
+    return false;
+  if (text.front() == '"' || text.front() == '\'' || text.front() == '`')
+    return DecodeJsStringLiteral(text, value);
+  if (IsDigits(text))
+  {
+    value = text;
+    return true;
+  }
+  return EvalXinjiangTableCall(text, table, aliases, offset, value);
+}
+
+bool EvalXinjiangKey(const std::string& expression,
+                     const std::string& id,
+                     const XinjiangJsTable& table,
+                     const std::vector<std::string>& aliases,
+                     int offset,
+                     std::string& key)
+{
+  const std::string text = Trim(expression);
+  const std::string prefix = id + ".";
+  if (text.rfind(prefix, 0) == 0)
+  {
+    const std::string member = text.substr(prefix.size());
+    if (member == "date" || member == "random_string" || member == "random_number")
+    {
+      key = member;
+      return true;
+    }
+    return false;
+  }
+
+  const std::string bracketPrefix = id + "[";
+  if (text.rfind(bracketPrefix, 0) == 0 && text.back() == ']')
+  {
+    const std::string inner =
+        Trim(text.substr(bracketPrefix.size(), text.size() - bracketPrefix.size() - 1));
+    if (!inner.empty() && (inner.front() == '"' || inner.front() == '\''))
+      return DecodeJsStringLiteral(inner, key);
+    return EvalXinjiangTableCall(inner, table, aliases, offset, key);
+  }
+  return false;
+}
+
+bool IsIsoDate(const std::string& value)
+{
+  if (value.size() != 10 || value[4] != '-' || value[7] != '-')
+    return false;
+  for (std::size_t i = 0; i < value.size(); ++i)
+  {
+    if (i != 4 && i != 7 && (value[i] < '0' || value[i] > '9'))
+      return false;
+  }
+  return true;
+}
+
+bool ParseXinjiangObjectFields(const XinjiangJsObject& object,
+                               const XinjiangJsTable& table,
+                               const std::vector<std::string>& aliases,
+                               int offset,
+                               std::map<std::string, std::string>& fields)
+{
+  fields.clear();
+  for (const XinjiangJsAssignment& assignment : object.assignments)
+  {
+    std::string key;
+    std::string value;
+    if (!EvalXinjiangKey(assignment.left, object.id, table, aliases, offset, key) ||
+        !EvalXinjiangValue(assignment.right, table, aliases, offset, value))
+      return false;
+    fields[key] = value;
+  }
+
+  const auto date = fields.find("date");
+  const auto randomString = fields.find("random_string");
+  const auto randomNumber = fields.find("random_number");
+  return date != fields.end() && IsIsoDate(date->second) &&
+         randomString != fields.end() && randomString->second.size() >= 2 &&
+         randomNumber != fields.end() && IsDigits(randomNumber->second);
+}
+
+bool ParseXinjiangBundle(const std::string& js, const std::string& today, XinjiangDayKey& out)
+{
+  std::string tableFunction;
+  int base = 0;
+  std::vector<std::string> aliases;
+  if (!FindXinjiangDecoder(js, tableFunction, base, aliases))
+    return false;
+
+  XinjiangJsTable table;
+  table.base = base;
+  if (!ParseXinjiangTable(js, tableFunction, table))
+    return false;
+
+  std::vector<XinjiangJsObject> objects;
+  CollectXinjiangObjects(js, table.end + 1, objects);
+  if (objects.size() < 8)
+    return false;
+
+  // The table is rotated by a per-build offset. Pick the rotation that turns
+  // the largest number of daily objects into valid date/string/number triples.
+  int bestOffset = -1;
+  std::size_t bestCount = 0;
+  for (std::size_t candidate = 0; candidate < table.values.size(); ++candidate)
+  {
+    std::size_t count = 0;
+    for (const XinjiangJsObject& object : objects)
+    {
+      std::map<std::string, std::string> fields;
+      if (ParseXinjiangObjectFields(object, table, aliases, static_cast<int>(candidate), fields))
+        ++count;
+    }
+    if (count > bestCount)
+    {
+      bestCount = count;
+      bestOffset = static_cast<int>(candidate);
+    }
+  }
+  if (bestOffset < 0 || bestCount < 8)
+    return false;
+
+  for (const XinjiangJsObject& object : objects)
+  {
+    std::map<std::string, std::string> fields;
+    if (!ParseXinjiangObjectFields(object, table, aliases, bestOffset, fields))
+      continue;
+    if (fields["date"] != today)
       continue;
 
-    const int number = std::atoi(numberIt->second.c_str());
-    if (stringIt->second.size() < 2 || number < 0 ||
-        static_cast<std::size_t>(number) >= stringIt->second.size())
+    const std::string& randomString = fields["random_string"];
+    const int number = std::atoi(fields["random_number"].c_str());
+    if (number < 0 || static_cast<std::size_t>(number) >= randomString.size())
       continue;
 
-    out.randomString = stringIt->second;
+    out.randomString = randomString;
     out.randomNumber = number;
     return true;
   }
